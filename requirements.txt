@@ -1,0 +1,9 @@
+PyMuPDF
+python-dotenv
+agno
+openai
+duckduckgo-search
+ddgs
+requests
+beautifulsoup4
+flask

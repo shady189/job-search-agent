@@ -1,0 +1,20 @@
+You are an expert web developer.
+I have a text report of job search results:
+[FINAL_OUTPUT]
+
+And I have an HTML template with some dummy data:
+[TEMPLATE_CONTENT]
+
+Please rewrite the HTML template by replacing the dummy data with the actual job data from the text report.
+Update the stats (Total Opportunities, Highest Match, etc.) and generate a `<div class="job-card">` for each job found.
+Keep the exact same CSS and HTML structure.
+
+CRITICAL INSTRUCTIONS TO PREVENT TRUNCATION:
+1. You MUST process and include EVERY SINGLE JOB opportunity from the text report.
+2. Under no circumstances should you stop early, summarize, or output phrases like "<!-- Continue for remaining cards -->".
+3. If there are 8 jobs in the text report, your final HTML MUST contain exactly 8 `<div class="job-card">` elements.
+4. I will verify that the number of job cards matches the text report exactly. Please generate the complete, full-length HTML file!
+5. Each button should open in new tab.
+6. Place the generated cover letter content specifically inside the `<div class="cover-letter-content"><p>` tag for each job. Do not omit this!
+
+Output ONLY the raw HTML code, nothing else. Do not wrap it in ```html markdown blocks.

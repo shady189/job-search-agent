@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Job Search Agent</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <div class="app-container">
+        <header class="header">
+            <div class="logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path
+                        d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z">
+                    </path>
+                    <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                    <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                </svg>
+                <span>Job Search AI</span>
+            </div>
+            <p>Upload your resume and let the agent find your next big opportunity.</p>
+        </header>
+
+        <main class="main-content">
+            <div class="card upload-section">
+                <h2>Upload Resume</h2>
+                <p class="subtitle">Upload your resume in PDF format to get started.</p>
+
+                <form id="uploadForm" class="upload-area">
+                    <input type="file" id="resumeInput" accept=".pdf" required>
+                    <label for="resumeInput" class="upload-label">
+                        <div class="upload-icon">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="17 8 12 3 7 8"></polyline>
+                                <line x1="12" y1="3" x2="12" y2="15"></line>
+                            </svg>
+                        </div>
+                        <span id="fileName">Click to select PDF</span>
+                    </label>
+
+                    <button type="submit" id="submitBtn" class="btn btn-primary" disabled>
+                        Launch AI Agent
+                    </button>
+                </form>
+            </div>
+
+            <!-- Progress Section (Hidden initially) -->
+            <div id="progressSection" class="card progress-section" style="display: none;">
+                <div class="progress-header">
+                    <h2>Agent Execution Log</h2>
+                    <div class="loader" id="spinner"></div>
+                </div>
+
+                <div class="terminal-window">
+                    <div class="terminal-header">
+                        <span class="dot red"></span>
+                        <span class="dot yellow"></span>
+                        <span class="dot green"></span>
+                    </div>
+                    <div id="logOutput" class="terminal-content"></div>
+                </div>
+
+                <div class="actions">
+                    <a href="/results" target="_blank" id="viewResultsBtn" class="btn btn-success"
+                        style="display: none;">
+                        View Generated Dashboard
+                    </a>
+                    <p id="absolutePathInfo"
+                        style="display: none; font-size: 12px; color: var(--muted); margin-top: 10px; text-align: center;">
+                        Opening absolute path from backend/output/job_search_results.html via internal route.
+                    </p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+
+</html>
